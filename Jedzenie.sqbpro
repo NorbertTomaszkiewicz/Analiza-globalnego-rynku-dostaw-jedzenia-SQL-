@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="Jedzenie.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser query pragmas" current="2"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="4709"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Jedzenie" custom_title="0" dock_id="1" table="4,8:mainJedzenie"/><dock_state state="000000ff00000000fd00000001000000020000033500000226fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000000003350000012900ffffff0000025e0000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Jedzenie" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort><column index="2" mode="0"/></sort><column_widths><column index="1" value="132"/><column index="2" value="69"/><column index="3" value="241"/><column index="4" value="156"/><column index="5" value="102"/><column index="6" value="130"/><column index="7" value="130"/><column index="8" value="155"/><column index="9" value="153"/><column index="10" value="103"/><column index="12" value="202"/><column index="13" value="84"/><column index="14" value="148"/><column index="15" value="153"/><column index="16" value="125"/><column index="17" value="160"/><column index="18" value="158"/><column index="19" value="110"/><column index="20" value="187"/><column index="21" value="138"/><column index="22" value="227"/><column index="23" value="241"/><column index="24" value="187"/><column index="25" value="300"/><column index="26" value="105"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">SELECT
+  metro_city as miasto,
+  cuisine_category as typ_kuchni,
+  COUNT(*) AS liczba_zamowien
+FROM jedzenie
+GROUP BY miasto, typ_kuchni
+ORDER BY miasto, liczba_zamowien DESC;</sql><sql name="SQL 2*">SELECT metro_city as miasto,
+       COUNT(DISTINCT cuisine_category ) AS liczba_typow_kuchni
+FROM jedzenie
+GROUP BY miasto;</sql><sql name="SQL 3*">SELECT
+  metro_city as miasto,
+  COUNT(*) AS liczba_zamowien,
+  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS udzial_proc
+FROM jedzenie
+GROUP BY miasto
+ORDER BY udzial_proc DESC;</sql><sql name="SQL 4*">SELECT
+  metro_city as miasto,
+  cuisine_category as typ_kuchni,
+  COUNT(*) AS liczba_zamowien,
+  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY metro_city), 2) AS udzial_w_miescie_proc
+FROM jedzenie
+GROUP BY miasto, typ_kuchni
+ORDER BY miasto, udzial_w_miescie_proc DESC;</sql><sql name="SQL 5*">SELECT COUNT(*) AS na_minusie,
+       ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM jedzenie), 2) AS pct
+FROM Jedzenie
+WHERE estimated_restaurant_net_margin_usd &lt; 0;</sql><sql name="SQL 6*">SELECT metro_city AS miasto,
+       COUNT(*)                                           AS liczba_zamowien,
+       ROUND(SUM(order_value_usd), 0)                     AS sprzedaz_laczna,
+       ROUND(AVG(order_value_usd), 2)                     AS srednia_wartosc_zamowienia,
+       ROUND(AVG(customer_rating), 2)                     AS srednia_ocena,
+       ROUND(AVG(estimated_restaurant_net_margin_usd), 2) AS srednia_marza
+FROM Jedzenie
+GROUP BY metro_city
+ORDER BY sprzedaz_laczna DESC;</sql><sql name="SQL 7*">SELECT cuisine_category AS typ_kuchni,
+       COUNT(*)                                           AS liczba_zamowien,
+       ROUND(SUM(order_value_usd), 0)                     AS sprzedaz_laczna,
+       ROUND(AVG(order_value_usd), 2)                     AS srednia_wartosc_zamowienia,
+       ROUND(AVG(customer_rating), 2)                     AS srednia_ocena,
+       ROUND(AVG(estimated_restaurant_net_margin_usd), 2) AS srednia_marza
+FROM jedzenie
+GROUP BY cuisine_category
+ORDER BY sprzedaz_laczna DESC;</sql><sql name="SQL 8*">SELECT metro_city       AS miasto,
+       cuisine_category AS typ_kuchni,
+       COUNT(*)                                           AS liczba_zamowien,
+       ROUND(SUM(order_value_usd), 0)                     AS sprzedaz_laczna,
+       ROUND(AVG(order_value_usd), 2)                     AS srednia_wartosc_zamowienia,
+       ROUND(AVG(customer_rating), 2)                     AS srednia_ocena,
+       ROUND(AVG(estimated_restaurant_net_margin_usd), 2) AS srednia_marza
+FROM jedzenie
+GROUP BY metro_city, cuisine_category
+ORDER BY metro_city, sprzedaz_laczna DESC;</sql><sql name="SQL 9*">SELECT CASE
+         WHEN discount_percentage = 0  THEN '1) 0%'
+         WHEN discount_percentage &lt; 10 THEN '2) 0-10%'
+         WHEN discount_percentage &lt; 20 THEN '3) 10-20%'
+         WHEN discount_percentage &lt; 30 THEN '4) 20-30%'
+         ELSE '5) 30%+'
+       END AS przedzial_rabatu,
+       COUNT(*) AS liczba_zamowien,
+       ROUND(AVG(order_value_usd), 2) AS srednia_wartosc_zamowienia,
+       ROUND(AVG(estimated_restaurant_net_margin_usd), 2) AS srednia_marza,
+       ROUND(AVG(customer_rating), 2) AS srednia_ocena
+FROM jedzenie
+GROUP BY 1
+ORDER BY 1;</sql><sql name="SQL 10*">SELECT weather_condition AS pogoda,
+       COUNT(*) AS liczba_zamowien,
+       ROUND(AVG(total_fulfillment_time_min), 1) AS sredni_czas_calkowity_min,
+       ROUND(AVG(actual_delivery_time_min), 1)   AS sredni_czas_dostawy_min,
+       ROUND(AVG(logistics_friction_index), 2)   AS srednie_tarcie
+FROM jedzenie
+WHERE order_channel = 'Online Delivery App'
+GROUP BY weather_condition
+ORDER BY sredni_czas_calkowity_min DESC;</sql><sql name="SQL 11*">SELECT CASE WHEN LOWER(is_peak_hour) = 'true' THEN 'szczyt' ELSE 'poza szczytem' END AS pora,
+       weather_condition AS pogoda,
+       ROUND(AVG(estimated_prep_time_min), 1)  AS czas_przygotowania_min,
+       ROUND(AVG(actual_delivery_time_min), 1) AS czas_dostawy_min,
+       ROUND(AVG(customer_rating), 2)          AS srednia_ocena
+FROM jedzenie
+WHERE order_channel = 'Online Delivery App'
+GROUP BY is_peak_hour, weather_condition
+ORDER BY is_peak_hour, weather_condition;tu j</sql><sql name="SQL 12*">SELECT CASE
+         WHEN delivery_distance_km &lt; 2  THEN '1) &lt;2 km'
+         WHEN delivery_distance_km &lt; 5  THEN '2) 2-5 km'
+         WHEN delivery_distance_km &lt; 10 THEN '3) 5-10 km'
+         ELSE '4) 10+ km'
+       END AS przedzial_dystansu,
+       COUNT(*) AS liczba_zamowien,
+       ROUND(AVG(delivery_fee_usd), 2) AS srednia_oplata,
+       ROUND(AVG(delivery_fee_ratio) * 100, 1) AS oplata_proc_wartosci,
+       ROUND(AVG(customer_rating), 2) AS srednia_ocena
+FROM jedzenie
+WHERE order_channel = 'Online Delivery App'
+GROUP BY 1
+ORDER BY 1;</sql><sql name="SQL 13*">SELECT CAST(total_fulfillment_time_min / 10 AS INTEGER) * 10 AS przedzial_czasu_od_min,
+       COUNT(*) AS liczba_zamowien,
+       ROUND(AVG(customer_rating), 2) AS srednia_ocena,
+       ROUND(100.0 * AVG(customer_rating &lt;= 2.5), 1) AS ryzyko_odejscia_proc
+FROM jedzenie
+WHERE order_channel = 'Online Delivery App'
+GROUP BY 1
+ORDER BY 1;</sql><sql name="SQL 14*">SELECT *
+FROM (
+  SELECT order_id, metro_city AS miasto, logistics_friction_index AS tarcie_logistyczne,
+         total_fulfillment_time_min AS czas_calkowity_min,
+         ROW_NUMBER() OVER (PARTITION BY metro_city ORDER BY logistics_friction_index DESC) AS pozycja
+  FROM jedzenie
+) t
+WHERE pozycja &lt;= 5;</sql><current_tab id="13"/></tab_sql></sqlb_project>
