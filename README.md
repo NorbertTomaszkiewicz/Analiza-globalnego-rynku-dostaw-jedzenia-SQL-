@@ -26,11 +26,10 @@ Sformułowałem wnioski biznesowe, m.in.: dostawy powyżej 50 minut istotnie obn
 
 ## Zawartość repozytorium
 
-| Plik | Opis |
-| `README.md` | ten plik |
-| `Opisy_zapytan.md` | szczegółowe opisy 15 zapytań: pytanie biznesowe, funkcje, wartość, wyniki, słowniczek |
-| `Jedzenie.sqbpro` | projekt DB Browser for SQLite z zapytaniami |
-| `global_food_delivery_enriched_market_2026.csv` | dane źródłowe |
+- `README.md`: ten plik
+- `Opisy_zapytan.md`: szczegółowe opisy 15 zapytań: pytanie biznesowe, funkcje, wartość, wyniki, słowniczek
+- `Jedzenie.sqbpro`: projekt DB Browser for SQLite z zapytaniami
+- `global_food_delivery_enriched_market_2026.csv`: dane źródłowe
 
 ## Jak uruchomić
 
